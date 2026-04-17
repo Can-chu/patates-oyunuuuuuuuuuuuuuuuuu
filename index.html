@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>PATATES TESTİ - DENEME 2</title>
+    <style>
+        body { margin: 0; height: 100vh; overflow: hidden; font-family: 'Comic Sans MS', cursive; background: #f0f0f0; transition: background 0.2s; }
+        #game-container { position: relative; width: 100%; height: 100%; }
+        #level-indicator { font-size: 28px; text-align: center; margin-top: 10px; color: #ff4500; font-weight: bold; }
+        #kacan-buton { 
+            position: absolute; padding: 15px 35px; font-size: 20px; cursor: pointer;
+            background: #4CAF50; color: white; border: 3px solid #2e7d32; border-radius: 50px;
+            transition: all 0.05s ease-out; z-index: 9999; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        }
+        .sahte-buton { position: absolute; padding: 10px 20px; background: gray; opacity: 0.4; pointer-events: none; border-radius: 5px; }
+        #final-ekran { display: none; text-align: center; height: 100vh; flex-direction: column; justify-content: center; align-items: center; background: gold; }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <div id="level-indicator">Deneme 2 - Seviye: 1</div>
+    <button id="kacan-buton">TIKLA BAKALIM</button>
+</div>
+
+<div id="final-ekran">
+    <h1 style="font-size: 100px;">🥔 PATATES 🥔</h1>
+    <h2>IQ Skoru: 1 + 1</h2>
+    <p>Tebrikler, tüm engelleri aştın!</p>
+    <button onclick="location.reload()">TEKRAR DENE</button>
+</div>
+
+<script>
+    let level = 1;
+    const btn = document.getElementById('kacan-buton');
+    const indicator = document.getElementById('level-indicator');
+    const final = document.getElementById('final-ekran');
+    const container = document.getElementById('game-container');
+
+    function kac() {
+        // Butonun ekran dışına taşmaması için güvenli alan hesaplama
+        const maxX = window.innerWidth - btn.offsetWidth - 20;
+        const maxY = window.innerHeight - btn.offsetHeight - 20;
+        const x = Math.max(10, Math.random() * maxX);
+        const y = Math.max(50, Math.random() * maxY);
+        
+        btn.style.left = x + 'px';
+        btn.style.top = y + 'px';
+        btn.style.transform = 'none'; // Başlangıçtaki translate(-50%, -50%)'yi iptal eder
+    }
+
+    btn.addEventListener('mouseover', () => {
+        if (level === 5) {
+            btn.innerText = "DURDUM!"; 
+            return; // 5. Seviyede şaşırtmaca: Buton kaçmaz
+        }
+        
+        kac();
+
+        if (level >= 2) document.body.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 80%)`;
+        if (level >= 6) { kac(); } // 6+ Seviyelerde iki kat daha hızlı kaçar
+    });
+
+    btn.onclick = () => {
+        level++;
+        if (level > 10) {
+            bitir();
+        } else {
+            indicator.innerText = "Deneme 2 - Seviye: " + level;
+            alert("Vay canına! " + (level-1) + ". seviyeyi geçtin.");
+            zorlukEkle();
+            kac();
+        }
+    };
+
+    function zorlukEkle() {
+        if (level === 4) {
+            for(let i=0; i<30; i++) {
+                let s = document.createElement('div');
+                s.className = 'sahte-buton';
+                s.innerText = "TIKLA";
+                s.style.left = Math.random() * 90 + '%';
+                s.style.top = Math.random() * 90 + '%';
+                container.appendChild(s);
+            }
+        }
+        if (level === 8) {
+            btn.style.transform = "scale(0.4)";
+            btn.style.fontSize = "10px";
+        }
+    }
+
+    function bitir() {
+        container.style.display = 'none';
+        final.style.display = 'flex';
+    }
+</script>
+</body>
+</html>
